@@ -1,0 +1,14 @@
+<div class="history">
+  <div class="header">
+    <h3>Historique</h3>
+    <button (click)="historyService.clear()">Effacer</button>
+  </div>
+
+  @if (historyService.getAll().length === 0) {
+    <p class="empty">Aucune opération</p>
+  }
+
+  @for (op of historyService.getAll(); track op) {
+    <ul><li>{{ op }}</li></ul>
+  }
+</div>

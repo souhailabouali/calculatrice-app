@@ -1,0 +1,26 @@
+<div class="container">
+  <h1>🧮 Calculatrice</h1>
+
+  <div class="form">
+    <input type="number" [(ngModel)]="a" placeholder="Nombre 1" />
+
+    <select [(ngModel)]="op">
+      <option>+</option>
+      <option>-</option>
+      <option>*</option>
+      <option>/</option>
+    </select>
+
+    <input type="number" [(ngModel)]="b" placeholder="Nombre 2" />
+
+    <button (click)="calculate()">Calculer</button>
+  </div>
+
+  @if (result !== null) {
+    <div class="result">
+      <p>Résultat : <strong>{{ result }}</strong></p>
+    </div>
+  }
+
+  <app-history></app-history>
+</div>
